@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frui - Inventory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+    <!-- Navigation Header -->
+  <header class="top-bar">
+    <a href="index.html" class="logo">
+      <img src="assets/logos/Logo with text (white).png" alt="Frui Logo" style=" height: 60px;">
+    </a>
+    <nav class="top-nav">
+      <a href="profile.html" class="active">PROFILE</a>
+      <span class="separator"></span>
+      <a href="shop.html">SHOP</a>
+      <span class="separator"></span>
+      <a href="guide.html">GUIDE</a>
+      <span class="separator"></span>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- Main Content Layout with Sidebar -->
+  <main class="layout-with-sidebar">
+    
+    <div class="notebook-wrapper">
+      <div class="notebook-front-page">
+        <!-- Notebook Decorations -->
+        <div class="window-dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <div class="bookmark"></div>
+        <div class="binder-clip left"></div>
+        <div class="binder-clip right"></div>
+
+        <div class="page-content" style="padding: 3rem;">
+          
+          <h2 style="font-family: 'TT Drugs', serif; font-size: 2.5rem; margin-bottom: 2rem; color: var(--primary);">Inventory</h2>
+             
+          <div class="filter-bar">
+            Filter by
+            <img src="assets/icons/sort.png" alt="filter">
+          </div>
+          
+          <table class="tracking-table">
+            <thead>
+              <tr>
+                <th>Product Id</th>
+                <th>Product info</th>
+                <th># of items</th>
+                <th>Location</th>
+                <th>In stock?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>108922</td>
+                <td>Black Bean</td>
+                <td>4,000</td>
+                <td>A1-03002</td>
+                <td><input type="checkbox" checked></td>
+              </tr>
+              <tr>
+                <td>108922</td>
+                <td>Black Bean</td>
+                <td>4,000</td>
+                <td>A1-03002</td>
+                <td><input type="checkbox" checked></td>
+              </tr>
+              <tr>
+                <td>108922</td>
+                <td>Black Bean</td>
+                <td>4,000</td>
+                <td>A1-03002</td>
+                <td><input type="checkbox" checked></td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+      </div>
+    </div>
+    
+    <aside class="sidebar">
+      <div class="sidebar-title">TRACKING PAGE</div>
+      <nav class="sidebar-nav">
+        <a href="profile.html"><img src="assets/icons/user (1).png" alt="Profile"> Profile</a>
+        <a href="customer_tracking.html"><img src="assets/icons/box.png" alt="Customer Tracking"> Customer Tracking</a>
+        <a href="order_tracking.html"><img src="assets/icons/location.png" alt="Order Tracking"> Order Tracking</a>
+        <a href="inventory.html" class="active"><img src="assets/icons/clipboard.png" alt="Inventory"> Inventory</a>
+      </nav>
+    </aside>
+
+  </main>
+
+</body>
+</html>

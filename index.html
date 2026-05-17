@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frui | Enjoy Great Coffee at Home</title>
+    <meta name="description" content="Frui sells high-quality coffee beans, helping you enjoy the rich flavors of freshly brewed coffee at home.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Specific adjustments for homepage content */
+        .home-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+        .home-inner-logo {
+            width: 250px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Home Page Specific Header -->
+    <header class="home-header">
+        <div class="window-dots" style="position: absolute; right: 5%; top: 50px;">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <img src="assets/logos/Logo with text (white).png" alt="Frui Logo" class="home-logo-large" style="filter: brightness(0) invert(1);"> <!-- Make logo dark for visibility on light yellow or leave as is if the logo is already white with black elements. Actually, the mockup shows a solid black logo. Let me use Logo.png or CSS filter -->
+        
+        <div class="home-nav-container">
+            <nav>
+                <a href="profile.html">PROFILE</a>
+                <a href="shop.html">SHOP</a>
+                <a href="guide.html">GUIDE</a>
+                <a href="contact.html">CONTACT</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Notebook Container -->
+    <main class="notebook-wrapper">
+        <div class="notebook-front-page">
+            <div class="bookmark"></div>
+            <div class="binder-clip"></div>
+            
+            <div class="page-content home-content">
+                <img src="assets/logos/Logo with text.png" alt="Frui Logo" class="home-inner-logo" style="filter: grayscale(100%) contrast(200%) brightness(0%);">
+                
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <p>Frui is an online business that specializes in selling high-quality coffee beans through its website. The name is inspired by the Latin word fruī, meaning "to enjoy," which reflects the brand's goal of helping customers enjoy the rich flavors and experience of freshly brewed coffee at home.</p>
+                    <p>Frui focuses on offering carefully selected coffee beans that bring out the unique aromas and tastes that coffee lovers appreciate. Through its website, customers can easily explore different types of beans, learn brewing tips, and find the perfect coffee for their personal preference. By combining quality products with an easy online shopping experience, Frui aims to make enjoying great coffee simple, convenient, and enjoyable for everyone.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Frui Coffee</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .contact-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            font-family: 'TT Drugs', serif;
+            letter-spacing: 2px;
+        }
+        .contact-details {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .contact-details div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .contact-details img {
+            width: 30px;
+            height: 30px;
+            filter: grayscale(100%) brightness(0%);
+        }
+        .contact-details a {
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Internal Page Header -->
+      <!-- Navigation Header -->
+  <header class="top-bar">
+    <a href="index.html" class="logo">
+      <img src="assets/logos/Logo with text (white).png" alt="Frui Logo" style=" height: 60px;">
+    </a>
+    <nav class="top-nav">
+      <a href="profile.html">PROFILE</a>
+      <span class="separator"></span>
+      <a href="shop.html">SHOP</a>
+      <span class="separator"></span>
+      <a href="guide.html">GUIDE</a>
+      <span class="separator"></span>
+      <a href="contact.html" class="active">CONTACT</a>
+    </nav>
+  </header>
+
+    <!-- Notebook Container -->
+    <main class="notebook-wrapper">
+        <div class="notebook-front-page" style="position: relative;">
+            <div class="window-dots">
+                <div class="dot"></div><div class="dot"></div>
+            </div>
+            <div class="bookmark"></div>
+            <div class="binder-clip left"></div>
+            <div class="binder-clip right"></div>
+            
+            <div class="page-content" style="max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; min-height: 50vh; padding-top: 4rem; padding-bottom: 4rem; text-align: center;">
+                <div class="guide-title-container" style="align-self: center;">
+                    <h1 class="contact-title" style="margin-bottom: 0;">CONTACT US</h1>
+                </div>
+                
+                <div class="contact-details">
+                    <div>
+                        <img src="assets/icons/location.png" alt="Location">
+                        Frui Coffee Co.
+                    </div>
+                    <div>
+                        <img src="assets/icons/telephone.png" alt="Phone">
+                        <a href="tel:+639123456789">+63 912 345 6789</a>
+                    </div>
+                    <div>
+                        <img src="assets/icons/mail.png" alt="Email">
+                        <a href="mailto:fruicoffee@gmail.com">fruicoffee@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="position: absolute; bottom: 2rem; right: 2rem; font-family: 'TT Drugs', serif; font-weight: bold; font-size: 1.2rem;">CONTACT PAGE</div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

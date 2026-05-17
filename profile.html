@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frui - Profile</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+    <!-- Navigation Header -->
+  <header class="top-bar">
+    <a href="index.html" class="logo">
+      <img src="assets/logos/Logo with text (white).png" alt="Frui Logo" style=" height: 60px;">
+    </a>
+    <nav class="top-nav">
+      <a href="profile.html" class="active">PROFILE</a>
+      <span class="separator"></span>
+      <a href="shop.html">SHOP</a>
+      <span class="separator"></span>
+      <a href="guide.html">GUIDE</a>
+      <span class="separator"></span>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- Main Content Layout with Sidebar -->
+  <main class="layout-with-sidebar">
+    
+    <div class="notebook-wrapper">
+      <div class="notebook-front-page">
+        <!-- Notebook Decorations -->
+        <div class="window-dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <div class="bookmark"></div>
+        <div class="binder-clip left"></div>
+        <div class="binder-clip right"></div>
+
+        <div class="page-content" style="padding: 3rem;">
+          
+          <div class="profile-header">
+            <div class="avatar-container">
+              <div class="camera-btn">
+                <img src="assets/icons/camera.png" alt="camera">
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button class="btn-small">UPLOAD NEW</button>
+              <button class="btn-small">DELETE AVATAR</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Ali">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Xander">
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="example@gmail.com">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <div style="display:flex; border: 3px solid var(--border-color); border-radius: 5px; background: white; align-items: center;">
+                <img src="assets/icons/flag philippines.png" style="width:24px; padding: 0.5rem; border-right: 3px solid var(--border-color)">
+                <input type="text" placeholder="+63 123 456 7890" style="border:none; flex:1; outline:none; padding: 0.8rem;">
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 2rem; width: 50%;">
+            <label>Gender</label>
+            <div class="gender-options">
+              <div class="gender-btn">
+                <div class="radio-circle" style="background-color: var(--primary);"></div>
+                Male
+              </div>
+              <div class="gender-btn">
+                <div class="radio-circle"></div>
+                Female
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 2rem;">
+            <label>Residential address</label>
+            <textarea rows="4" placeholder="Street/House Number/Village"></textarea>
+          </div>
+          
+          <div style="text-align: right;">
+            <button class="btn">Save</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    
+    <aside class="sidebar">
+      <div class="sidebar-title">USER PAGE</div>
+      <nav class="sidebar-nav">
+        <a href="profile.html" class="active"><img src="assets/icons/user (1).png" alt="Profile"> Profile</a>
+        <a href="customer_tracking.html"><img src="assets/icons/box.png" alt="Customer Tracking"> Customer Tracking</a>
+        <a href="order_tracking.html"><img src="assets/icons/location.png" alt="Order Tracking"> Order Tracking</a>
+        <a href="inventory.html"><img src="assets/icons/clipboard.png" alt="Inventory"> Inventory</a>
+      </nav>
+    </aside>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,966 @@
+:root {
+  --primary: #2945A8; /* Blue */
+  --secondary: #FFCC7A; /* Yellow/Orange Background */
+  --tertiary: #F78660; /* Orange/Peach Bookmark/Buttons */
+  --background: #FCF1DD; /* Light Cream Notebook Page */
+  --text-dark: #2d2621;
+  --white: #FFFFFF;
+  --border-color: #3e322a; /* Dark brown/black borders */
+}
+
+@font-face {
+  font-family: 'TT Drugs';
+  src: url('./assets/fonts/TT Drugs Trial Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Drugs';
+  src: url('./assets/fonts/TT Drugs Trial Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Glacial Indifference';
+  src: url('./assets/fonts/GlacialIndifference-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Glacial Indifference';
+  src: url('./assets/fonts/GlacialIndifference-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Glacial Indifference', sans-serif;
+  background-color: var(--secondary);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'TT Drugs', serif;
+  color: var(--text-dark);
+}
+
+/* =========================================
+   HOME PAGE HEADER
+   ========================================= */
+.home-header {
+  text-align: center;
+  padding: 4rem 2rem 2rem;
+}
+
+.home-logo-large {
+  max-width: 400px;
+  margin: 0 auto 2rem;
+  display: block;
+}
+
+.home-nav-container {
+  max-width: 800px;
+  margin: 0 auto;
+  border-top: 3px solid var(--background);
+  padding-top: 1rem;
+}
+
+.home-nav-container nav {
+  display: flex;
+  justify-content: space-around;
+}
+
+.home-nav-container a {
+  font-family: 'TT Drugs', serif;
+  text-decoration: none;
+  color: var(--background);
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: opacity 0.3s;
+}
+.home-nav-container a:hover {
+  opacity: 0.8;
+}
+
+/* =========================================
+   INTERNAL PAGE TOP BAR
+   ========================================= */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 4rem;
+}
+
+.top-logo img {
+  height: 50px;
+}
+
+.top-nav {
+  display: flex;
+  gap: 3rem;
+}
+
+.top-nav a {
+  font-family: 'TT Drugs', serif;
+  text-decoration: none;
+  color: var(--background);
+  font-size: 1.3rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: opacity 0.3s;
+}
+
+.top-nav a:hover, .top-nav a.active {
+  opacity: 0.8;
+}
+
+/* =========================================
+   NOTEBOOK LAYOUT
+   ========================================= */
+.notebook-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 95%;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+}
+
+/* Background pages for depth */
+.notebook-wrapper::before,
+.notebook-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: 3px solid var(--border-color);
+  background-color: var(--background);
+  z-index: 0;
+}
+
+/* Back page yellow tint */
+.notebook-wrapper::before {
+  left: -15px;
+  right: 15px;
+  top: 15px;
+  bottom: -15px;
+  background-color: #fce8c7; /* slightly darker cream */
+}
+
+/* Front page */
+.notebook-front-page {
+  position: relative;
+  background-color: var(--background);
+  border: 3px solid var(--border-color);
+  min-height: 70vh;
+  flex-grow: 1;
+  z-index: 1;
+  padding: 4rem 5rem;
+}
+
+/* Bookmark Ribbon */
+.bookmark {
+  position: absolute;
+  top: -3px; /* align with border */
+  left: 40px;
+  width: 50px;
+  height: 80px;
+  background-color: var(--tertiary);
+  border: 3px solid var(--border-color);
+  border-top: none;
+  /* Cutout shape at the bottom */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%);
+  z-index: 2;
+}
+
+/* Binder clip shape */
+.binder-clip {
+  position: absolute;
+  top: 25px;
+  left: 110px;
+  width: 70px;
+  height: 12px;
+  border: 3px solid var(--border-color);
+  border-radius: 10px;
+  background-color: #F8C882;
+  z-index: 2;
+}
+
+/* Top right window dots */
+.window-dots {
+  position: absolute;
+  top: -30px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+
+.window-dots .dot {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--border-color);
+  border-radius: 50%;
+  background-color: var(--background);
+}
+
+/* Shopping Cart icon in notebook */
+.notebook-cart {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+}
+
+.notebook-cart img {
+  width: 35px;
+  height: 35px;
+}
+
+/* =========================================
+   PAGE CONTENT STYLES
+   ========================================= */
+
+/* Typography inside notebook */
+.page-content {
+  margin-top: 2rem;
+}
+
+.page-content p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700; /* Based on mockup boldness */
+  text-align: justify;
+}
+
+/* Shop Layout */
+.product-card {
+  display: flex;
+  border: 3px solid var(--border-color);
+  border-radius: 20px;
+  margin-bottom: 3rem;
+  background-color: #f7ede1;
+  overflow: hidden;
+}
+
+.product-image-container {
+  width: 40%;
+  background-color: var(--primary);
+  border-right: 3px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.product-image-container img {
+  width: 100%;
+  max-width: 250px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));
+}
+
+.product-price {
+  font-family: 'TT Drugs', serif;
+  font-size: 2.5rem;
+  color: var(--text-dark);
+  margin-top: 1rem;
+  background: var(--background);
+  padding: 0.5rem 2rem;
+  border-radius: 15px;
+  border: 3px solid var(--border-color);
+}
+
+.product-details {
+  width: 60%;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-title-wrapper {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 1rem;
+  border-radius: 10px;
+}
+
+.product-title {
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.2rem;
+}
+
+.product-weight {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.product-desc {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  flex-grow: 1;
+}
+
+.product-actions {
+  display: flex;
+  justify-content: space-around;
+  gap: 2rem;
+}
+
+/* Buttons */
+.btn {
+  font-family: 'TT Drugs', serif;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 1.2rem;
+  padding: 0.8rem 2.5rem;
+  border-radius: 25px;
+  border: 3px solid var(--border-color);
+  background-color: var(--tertiary);
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: #e5734e;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   SIDEBAR LAYOUT (PROFILE & TRACKING)
+   ========================================= */
+.layout-with-sidebar {
+  display: flex;
+  max-width: 1300px;
+  margin: 1rem auto 3rem;
+  width: 95%;
+  align-items: stretch;
+}
+
+.layout-with-sidebar .notebook-wrapper {
+  margin: 0;
+  width: 75%;
+}
+
+.sidebar {
+  width: 25%;
+  background-color: var(--white);
+  border: 3px solid var(--border-color);
+  border-bottom: none;
+  border-top-left-radius: 40px;
+  margin-top: 50px;
+  margin-left: -3px; /* Overlap to hide double border */
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-title {
+  text-align: center;
+  font-weight: bold;
+  padding: 1.5rem;
+  font-size: 1rem;
+  border-bottom: 3px solid var(--border-color);
+  letter-spacing: 1px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1rem;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: background-color 0.2s;
+}
+
+.sidebar-nav a img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.sidebar-nav a.active {
+  background-color: #a4b2dc;
+  color: var(--primary);
+  border-top: 3px solid var(--border-color);
+  border-bottom: 3px solid var(--border-color);
+}
+
+.sidebar-nav a:hover:not(.active) {
+  background-color: #f0f0f0;
+}
+
+/* =========================================
+   PROFILE FORM
+   ========================================= */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.avatar-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 3px solid var(--border-color);
+  background-color: #d1ecf9; /* sky color */
+  overflow: hidden;
+}
+
+.avatar-container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background-color: #8cc63f; /* grass color */
+  border-top: 3px solid var(--border-color);
+  border-radius: 50% 50% 0 0;
+}
+
+.camera-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  background-color: var(--tertiary);
+  border: 3px solid var(--border-color);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.camera-btn img {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+}
+
+.profile-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-small {
+  font-family: 'TT Drugs', serif;
+  font-weight: bold;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 15px;
+  border: 3px solid var(--border-color);
+  background-color: var(--tertiary);
+  color: var(--white);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn-small:hover {
+  transform: translateY(-2px);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 3rem;
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.form-group input, .form-group textarea {
+  padding: 0.8rem;
+  border: 3px solid var(--border-color);
+  border-radius: 5px;
+  font-family: 'Glacial Indifference', sans-serif;
+  font-size: 1rem;
+  background-color: var(--white);
+  color: #666;
+}
+
+.gender-options {
+  display: flex;
+  gap: 1rem;
+}
+
+.gender-btn {
+  flex: 1;
+  padding: 0.8rem;
+  border: 3px solid var(--border-color);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  background-color: var(--white);
+  font-weight: bold;
+  color: #666;
+}
+
+.gender-btn .radio-circle {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--border-color);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* =========================================
+   TRACKING & INVENTORY TABLES
+   ========================================= */
+.tracking-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background-color: var(--white);
+}
+
+.tracking-table th, .tracking-table td {
+  border: 3px solid #e0e0e0;
+  padding: 1rem;
+  text-align: left;
+}
+
+.tracking-table th {
+  font-weight: bold;
+  color: var(--text-dark);
+}
+
+.tracking-table td {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.filter-bar img {
+  width: 24px;
+}
+
+/* Progress bar for order tracking */
+.progress-container {
+  border: 3px solid var(--border-color);
+  border-radius: 10px;
+  padding: 3rem 2rem;
+  background-color: var(--white);
+  margin-bottom: 2rem;
+}
+
+.progress-track {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.progress-track::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-color: #c5d0e6; /* light blue */
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.progress-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 60%; /* Example progress */
+  height: 10px;
+  background-color: var(--primary);
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.progress-node {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #c5d0e6;
+  z-index: 2;
+  position: relative;
+}
+
+.progress-node.active {
+  background-color: var(--primary);
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+}
+
+.progress-label {
+  text-align: center;
+  width: 80px;
+  font-weight: bold;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.progress-label img {
+  width: 30px;
+  height: 30px;
+}
+
+.order-log {
+  border: 3px solid var(--border-color);
+  border-radius: 10px;
+  padding: 2rem;
+  background-color: var(--white);
+}
+
+.order-log-entry {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.order-log-entry .time {
+  color: var(--primary);
+}
+
+.order-log-entry .desc {
+  font-weight: bold;
+}
+
+/* --- SHOP CAROUSEL STYLES (Webpages 16 & 17) --- */
+.shop-carousel-container {
+    width: 100%;
+}
+.carousel-arrow {
+    width: 0;
+    height: 0;
+    border-top: 30px solid transparent;
+    border-bottom: 30px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.carousel-arrow:hover {
+    transform: scale(1.1);
+}
+.left-arrow {
+    border-right: 40px solid var(--tertiary);
+}
+.right-arrow {
+    border-left: 40px solid var(--tertiary);
+}
+
+.shop-item-card {
+    min-width: 100%;
+    display: flex;
+    background: var(--background);
+    border: 3px solid var(--border-color);
+    border-radius: 30px;
+    padding: 0;
+    box-shadow: none; /* or slight drop shadow */
+    overflow: hidden;
+}
+
+.shop-item-left {
+    background: #2542A1; /* The blue background from mockup */
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    border-right: 3px solid var(--border-color);
+}
+.shop-item-left .shop-image-wrapper img {
+    max-width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+}
+.shop-item-left .shop-price {
+    font-family: 'TT Drugs', serif;
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--white);
+    margin-top: 1rem;
+    text-shadow: 2px 2px 0 var(--border-color);
+}
+
+.shop-item-right {
+    width: 55%;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.shop-item-right h1 {
+    font-family: 'TT Drugs', serif;
+    font-size: 3rem;
+    color: #4A3C38; /* dark brown */
+    margin: 0;
+    line-height: 1;
+}
+.shop-item-right .weight {
+    font-family: 'TT Drugs', serif;
+    font-weight: bold;
+    font-size: 1rem;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    display: block;
+}
+.shop-item-right p {
+    font-family: 'Glacial Indifference', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #4A3C38;
+}
+
+.shop-actions {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+.shop-actions .btn {
+    flex: 1;
+    background: var(--tertiary);
+    color: white;
+    border-radius: 15px;
+    font-family: 'Glacial Indifference', sans-serif;
+    font-size: 1.2rem;
+    padding: 1rem;
+}
+
+/* --- CHECKOUT STYLES (Webpage 18) --- */
+.checkout-title {
+    font-family: 'TT Drugs', serif;
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    border-bottom: 3px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+.checkout-layout {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+.checkout-left {
+    flex: 6;
+    border-right: 3px solid var(--border-color);
+    padding-right: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+.checkout-right {
+    flex: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Checkout Items */
+.checkout-item {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+.checkout-item-img {
+    width: 150px;
+    height: 150px;
+    background: #2542A1;
+    border: 3px solid var(--border-color);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+.checkout-item-img img {
+    max-width: 100%;
+    max-height: 100%;
+}
+.checkout-item-details {
+    flex: 1;
+}
+.checkout-item-title {
+    font-family: 'TT Drugs', serif;
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #4A3C38;
+}
+.checkout-item-weight {
+    font-family: 'TT Drugs', serif;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+.checkout-item-price {
+    font-family: 'Glacial Indifference', sans-serif;
+    font-size: 1.5rem;
+    color: var(--text-dark);
+}
+
+/* Promo and Payment */
+.promo-input {
+    width: 100%;
+    border: 3px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1rem;
+    font-family: 'Glacial Indifference', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    box-sizing: border-box;
+}
+.promo-btn {
+    width: 100%;
+    background: var(--tertiary);
+    border-radius: 10px;
+}
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+}
+.custom-checkbox {
+    width: 25px;
+    height: 25px;
+    appearance: none;
+    border: 3px solid var(--border-color);
+    border-radius: 5px;
+    outline: none;
+    cursor: pointer;
+}
+.custom-checkbox:checked {
+    background-color: var(--primary);
+}
+.payment-name {
+    font-family: 'Glacial Indifference', sans-serif;
+    font-weight: bold;
+    font-size: 1.1rem;
+    flex: 1;
+}
+
+/* Checkout Bottom */
+.checkout-bottom-section {
+    border-top: 3px solid var(--border-color);
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.checkout-total-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    font-family: 'TT Drugs', serif;
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+.checkout-pay-btn {
+    width: 80%;
+    background: var(--tertiary);
+    border-radius: 15px;
+    font-size: 1.5rem;
+    padding: 1rem;
+}
+
+/* --- Typography Improvements --- */
+p {
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    color: #4A3C38;
+}
+
+/* --- Guide Page Highlight Styles --- */
+.highlight-text {
+    background-color: #F4DCD1; /* Light reddish cream */
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    color: #4A3C38;
+}
+
+.guide-title-container {
+    background-color: #FDF1E5; /* Slightly darker cream for the card */
+    padding: 2rem 4rem;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 3rem;
+}
+
+.guide-title-container .guide-title {
+    margin-bottom: 0;
+    color: #4A3C38;
+}

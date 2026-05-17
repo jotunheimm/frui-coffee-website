@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frui - Shop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="top-bar">
+    <a href="index.html" class="logo">
+      <img src="assets/logos/Logo with text (white).png" alt="Frui Logo" style=" height: 60px;">
+    </a>
+    <nav class="top-nav">
+      <a href="profile.html">PROFILE</a>
+      <span class="separator"></span>
+      <a href="shop.html" class="active">SHOP</a>
+      <span class="separator"></span>
+      <a href="guide.html">GUIDE</a>
+      <span class="separator"></span>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+    <main class="notebook-wrapper">
+        <div class="notebook-front-page" style="position: relative;">
+            <div class="window-dots">
+                <div class="dot"></div><div class="dot"></div>
+            </div>
+            <div class="bookmark"></div>
+            <div class="binder-clip left"></div>
+            <div class="binder-clip right"></div>
+
+            <div style="position: absolute; right: 2rem; top: 1.5rem;">
+                <img src="assets/icons/shopping-cart.png" alt="Cart" style="height: 40px; cursor: pointer;" onclick="window.location.href='checkout.html'">
+                <div id="cartBadge" style="position: absolute; top: -5px; right: -10px; background: var(--primary); color: white; border-radius: 50%; padding: 2px 6px; font-size: 12px; font-weight: bold; display: none;">0</div>
+            </div>
+
+            <div class="page-content shop-carousel-container" style="padding: 4rem 2rem; display: flex; align-items: center; justify-content: space-between;">
+                
+                <div class="carousel-arrow left-arrow" id="shopLeftArrow"></div>
+
+                <div class="carousel-viewport" style="flex: 1; overflow: hidden; margin: 0 1rem; position: relative; max-width: 800px;">
+                    <div class="carousel-track" id="shopCarouselTrack" style="display: flex; transition: transform 0.4s ease-in-out;">
+                        
+                        <!-- Arabica Beans -->
+                        <div class="shop-item-card" data-title="ARABICA BEANS" data-price="71.20">
+                            <div class="shop-item-left">
+                                <div class="shop-image-wrapper">
+                                    <img src="assets/icons/Beans (1).png" alt="Arabica Beans">
+                                </div>
+                                <div class="shop-price">$71.20</div>
+                            </div>
+                            <div class="shop-item-right">
+                                <h1>ARABICA BEANS</h1>
+                                <span class="weight">10KG</span>
+                                <p>known for their smooth, rich flavor and pleasant aroma. They often have a slightly sweet taste with hints of fruit, chocolate, or nuts, making them one of the most popular choices among coffee lovers. Arabica beans are generally less bitter than other coffee varieties and have a balanced acidity that gives the coffee a bright and refined taste. Because of their high quality and complex flavor profile, Arabica beans are widely used in specialty and premium coffee.</p>
+                                <div class="shop-actions">
+                                    <button class="btn btn-buy-now">BUY NOW</button>
+                                    <button class="btn btn-to-cart">TO CART</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Black Beans -->
+                        <div class="shop-item-card" data-title="BLACK BEANS" data-price="60.20">
+                            <div class="shop-item-left">
+                                <div class="shop-image-wrapper">
+                                    <img src="assets/icons/Beans (1).png" alt="Black Beans" style="filter: grayscale(80%) sepia(50%) hue-rotate(320deg) drop-shadow(0 10px 10px rgba(0,0,0,0.3));">
+                                </div>
+                                <div class="shop-price">$60.20</div>
+                            </div>
+                            <div class="shop-item-right">
+                                <h1>BLACK BEANS</h1>
+                                <span class="weight">10KG</span>
+                                <p>Black beans, also known as turtle beans, are small, shiny, black-skinned legumes that originated in Latin America over 7,000 years ago and have since become one of the most widely consumed legumes in the world. They are a staple in many cuisines including Cuban, Mexican, and Brazilian cooking, commonly used in soups, rice dishes, tacos, salads, and dips.</p>
+                                <div class="shop-actions">
+                                    <button class="btn btn-buy-now">BUY NOW</button>
+                                    <button class="btn btn-to-cart">TO CART</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="carousel-arrow right-arrow" id="shopRightArrow"></div>
+
+            </div>
+            
+            <div style="position: absolute; bottom: 2rem; right: 2rem; font-family: 'TT Drugs', serif; font-weight: bold; font-size: 1.2rem;">SHOP PAGE</div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

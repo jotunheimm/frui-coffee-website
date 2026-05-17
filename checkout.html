@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frui - Checkout</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="top-bar">
+    <a href="index.html" class="logo">
+      <img src="assets/logos/Logo with text (white).png" alt="Frui Logo" style=" height: 60px;">
+    </a>
+    <nav class="top-nav">
+      <a href="profile.html">PROFILE</a>
+      <span class="separator"></span>
+      <a href="shop.html" class="active">SHOP</a>
+      <span class="separator"></span>
+      <a href="guide.html">GUIDE</a>
+      <span class="separator"></span>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </header>
+
+  <main class="notebook-wrapper">
+    <div class="notebook-front-page" style="position: relative;">
+      <div class="window-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+      <div class="bookmark"></div>
+      <div class="binder-clip left"></div>
+      <div class="binder-clip right"></div>
+
+      <div style="position: absolute; right: 2rem; top: 1.5rem;">
+        <img src="assets/icons/shopping-cart.png" alt="Cart" style="height: 40px;">
+      </div>
+
+      <div class="page-content checkout-container" style="padding: 4rem 3rem;">
+        <h2 class="checkout-title">Shopping Bag (<span id="cartCount">0</span>)</h2>
+        
+        <div class="checkout-layout">
+          <!-- Left Column: Items -->
+          <div class="checkout-left" id="checkoutItemsList">
+            <!-- Items injected by JS -->
+          </div>
+
+          <!-- Right Column: Payment & Code -->
+          <div class="checkout-right">
+            <div class="promo-section">
+              <input type="text" class="promo-input">
+              <button class="btn promo-btn">Apply Code</button>
+            </div>
+
+            <div class="payment-methods">
+              <label class="payment-option">
+                <input type="checkbox" class="custom-checkbox">
+                <span class="payment-name">PAYPAL</span>
+                <span class="payment-logo" style="color:#003087; font-weight:bold; font-style:italic;">PayPal</span>
+              </label>
+              <label class="payment-option">
+                <input type="checkbox" class="custom-checkbox">
+                <span class="payment-name">GCASH</span>
+                <span class="payment-logo" style="color:#005BBB; font-weight:bold;">GCash</span>
+              </label>
+              <label class="payment-option">
+                <input type="checkbox" class="custom-checkbox">
+                <span class="payment-name">Debit Card</span>
+                <div style="display:inline-flex; width: 30px; height: 20px; background: linear-gradient(to right, red 50%, orange 50%); border-radius: 3px; align-items:center; justify-content:center; color:white; font-size:6px; font-weight:bold;">MasterCard</div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-bottom-section">
+          <div class="checkout-total-row">
+            <span>TOTAL</span>
+            <span id="checkoutTotalValue">$0.00</span>
+          </div>
+          <button class="btn checkout-pay-btn" id="payPlaceOrderBtn">Pay and Place Order</button>
+        </div>
+      </div>
+
+      <div style="position: absolute; bottom: 2rem; right: 2rem; font-family: 'TT Drugs', serif; font-weight: bold; font-size: 1.2rem;">CHECKOUT PAGE</div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
